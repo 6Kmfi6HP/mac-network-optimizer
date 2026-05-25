@@ -1,12 +1,12 @@
 {
-  "name": "mac-network-optimizer",
+  "name": "network-optimizer-skill",
   "plugins": [
     {
-      "name": "mac-network-optimizer",
-      "description": "Safe before/after macOS network diagnosis and low-risk tuning.",
+      "name": "network-optimizer-skill",
+      "description": "Safe cross-platform network diagnostics and reversible tuning.",
       "source": {
         "source": "github",
-        "repo": "6Kmfi6HP/mac-network-optimizer"
+        "repo": "6Kmfi6HP/network-optimizer-skill"
       }
     }
   ]

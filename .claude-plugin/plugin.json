@@ -1,7 +1,7 @@
 {
-  "name": "mac-network-optimizer",
-  "description": "Diagnose and safely optimize macOS network speed, DNS latency, Wi-Fi stability, and VPN/proxy routing issues.",
-  "version": "0.1.0",
+  "name": "network-optimizer-skill",
+  "description": "Diagnose and safely optimize network speed and stability across macOS, Linux, and Windows, including Linux BBR/FQ tuning.",
+  "version": "0.2.0",
   "author": {
     "name": "6Kmfi6HP"
   }

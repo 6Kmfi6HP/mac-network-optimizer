@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare two macOS network audit directories and print Markdown."""
+"""Compare two network audit directories and print Markdown."""
 
 from __future__ import annotations
 
@@ -12,6 +12,8 @@ from pathlib import Path
 PING_LOSS_RE = re.compile(r"([0-9.]+)% packet loss")
 PING_AVG_RE = re.compile(r"(?:round-trip|rtt) min/avg/max/(?:stddev|mdev) = [0-9.]+/([0-9.]+)/")
 QUERY_RE = re.compile(r"Query time:\s*([0-9.]+)\s*msec")
+ELAPSED_MS_RE = re.compile(r"ElapsedMilliseconds:\s*([0-9.]+)")
+LINUX_SYSCTL_RE = re.compile(r"^(net\.(?:ipv4\.tcp_congestion_control|core\.default_qdisc))\s*=\s*(.+)$", re.M)
 
 NETWORKQUALITY_PATTERNS = {
     "Downlink capacity": re.compile(r"Downlink capacity:\s*([0-9.]+)\s*([A-Za-z/]+)?", re.I),
@@ -67,11 +69,21 @@ def parse_ping(root: Path) -> dict[str, str]:
 def parse_dns(root: Path) -> dict[str, str]:
     values: dict[str, str] = {}
     for path in sorted((root / "dns").glob("*.txt")):
-        times = [float(match.group(1)) for match in QUERY_RE.finditer(read_text(path))]
+        text = read_text(path)
+        times = [float(match.group(1)) for match in QUERY_RE.finditer(text)]
+        times.extend(float(match.group(1)) for match in ELAPSED_MS_RE.finditer(text))
         if times:
             values[f"DNS {path.stem}"] = f"{statistics.mean(times):.1f} ms"
         else:
             values[f"DNS {path.stem}"] = "n/a"
+    return values
+
+
+def parse_linux_tcp_qdisc(root: Path) -> dict[str, str]:
+    values: dict[str, str] = {}
+    text = read_text(root / "sysctl-tcp-qdisc.txt")
+    for key, value in LINUX_SYSCTL_RE.findall(text):
+        values[key] = value.strip()
     return values
 
 
@@ -80,6 +92,7 @@ def collect(root: Path) -> dict[str, str]:
     values.update(parse_networkquality(root))
     values.update(parse_ping(root))
     values.update(parse_dns(root))
+    values.update(parse_linux_tcp_qdisc(root))
     return values
 
 

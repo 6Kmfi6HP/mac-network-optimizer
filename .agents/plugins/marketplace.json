@@ -1,14 +1,14 @@
 {
-  "name": "mac-network-optimizer",
+  "name": "network-optimizer-skill",
   "interface": {
-    "displayName": "Mac Network Optimizer"
+    "displayName": "Network Optimizer Skill"
   },
   "plugins": [
     {
-      "name": "mac-network-optimizer",
+      "name": "network-optimizer-skill",
       "source": {
         "source": "url",
-        "url": "https://github.com/6Kmfi6HP/mac-network-optimizer.git",
+        "url": "https://github.com/6Kmfi6HP/network-optimizer-skill.git",
         "ref": "main"
       },
       "policy": {

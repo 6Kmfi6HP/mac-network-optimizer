@@ -3,7 +3,7 @@
 set -eu
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SKILL_NAME="mac-network-optimizer"
+SKILL_NAME="network-optimizer-skill"
 SRC="${ROOT}/skills/${SKILL_NAME}"
 TARGET="${1:-}"
 
@@ -12,9 +12,9 @@ usage() {
 Usage: ./install.sh <target>
 
 Targets:
-  codex-user    Copy the skill to ~/.agents/skills/mac-network-optimizer
-  claude-user   Copy the skill to ~/.claude/skills/mac-network-optimizer
-  agents-user   Alias for codex-user; uses the Agent Skills standard location
+  codex-user    Copy the skill to ~/.agents/skills/network-optimizer-skill
+  claude-user   Copy the skill to ~/.claude/skills/network-optimizer-skill
+  agents-user   Alias for codex-user; uses the common Agent Skills user location
 
 For plugin installation, prefer the marketplace instructions in README.md.
 USAGE

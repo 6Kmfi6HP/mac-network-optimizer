@@ -1,0 +1,7 @@
+interface:
+  display_name: "Network Optimizer Skill"
+  short_description: "Safe cross-platform network diagnostics and Linux BBR/FQ tuning"
+  brand_color: "#147A7E"
+  default_prompt: "Use Network Optimizer Skill to diagnose this computer's network and make only safe, reversible improvements."
+policy:
+  allow_implicit_invocation: true

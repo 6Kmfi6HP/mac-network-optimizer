@@ -1,36 +1,39 @@
 {
-  "name": "mac-network-optimizer",
-  "version": "0.1.0",
-  "description": "Diagnose and safely optimize macOS network speed, DNS latency, Wi-Fi stability, and VPN/proxy routing issues.",
+  "name": "network-optimizer-skill",
+  "version": "0.2.0",
+  "description": "Diagnose and safely optimize network speed and stability across macOS, Linux, and Windows, including Linux BBR/FQ tuning.",
   "author": {
     "name": "6Kmfi6HP",
     "url": "https://github.com/6Kmfi6HP"
   },
-  "repository": "https://github.com/6Kmfi6HP/mac-network-optimizer",
+  "repository": "https://github.com/6Kmfi6HP/network-optimizer-skill",
   "license": "MIT",
   "keywords": [
-    "macos",
     "network",
+    "macos",
+    "linux",
+    "windows",
     "wifi",
     "dns",
-    "vpn",
+    "bbr",
+    "fq",
     "diagnostics"
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "Mac Network Optimizer",
-    "shortDescription": "Safe before/after macOS network diagnosis and low-risk tuning.",
-    "longDescription": "A reusable workflow for macOS network troubleshooting that runs a baseline, separates real network problems from local proxy/VPN/TUN effects, applies only reversible low-risk changes after approval, and compares before/after results.",
+    "displayName": "Network Optimizer Skill",
+    "shortDescription": "Safe cross-platform network diagnostics and reversible tuning.",
+    "longDescription": "A reusable workflow for network troubleshooting that runs before/after baselines, separates real network problems from proxy/VPN/TUN effects, supports macOS/Linux/Windows diagnostics, and applies Linux BBR/FQ tuning only after compatibility checks and approval.",
     "developerName": "6Kmfi6HP",
     "category": "Productivity",
     "capabilities": [
       "Read",
       "Shell"
     ],
-    "websiteURL": "https://github.com/6Kmfi6HP/mac-network-optimizer",
+    "websiteURL": "https://github.com/6Kmfi6HP/network-optimizer-skill",
     "defaultPrompt": [
-      "Use Mac Network Optimizer to diagnose and safely improve this Mac's network speed and stability.",
-      "Run a before/after macOS network audit and summarize DNS, Wi-Fi, proxy/VPN, packet loss, and latency issues."
+      "Use Network Optimizer Skill to diagnose and safely improve this computer's network speed and stability.",
+      "Check whether Linux BBR/FQ is supported, propose a reversible optimization plan, then run before/after network audits."
     ]
   }
 }
