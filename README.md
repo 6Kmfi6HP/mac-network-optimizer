@@ -119,6 +119,7 @@ The skill is intentionally conservative:
 .agents/plugins/marketplace.json           Codex repo marketplace
 .claude-plugin/plugin.json                 Claude Code plugin manifest
 .claude-plugin/marketplace.json            Claude Code marketplace
+PROMOTION.md                               Launch links and shareable copy
 skills/network-optimizer-skill/SKILL.md    Cross-agent skill
 skills/network-optimizer-skill/scripts/    Audit, BBR/FQ, and comparison helpers
 skills/network-optimizer-skill/references/ Evidence-backed procedures
