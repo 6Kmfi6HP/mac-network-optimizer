@@ -1,3 +1,5 @@
+![Network Optimizer Skill hero](assets/network-optimizer-skill-hero.png)
+
 # Network Optimizer Skill
 
 Safe cross-platform network diagnostics and reversible network tuning as an Agent Skill.
