@@ -2,6 +2,8 @@
 
 Safe cross-platform network diagnostics and reversible network tuning as an Agent Skill.
 
+[Release v0.2.0](https://github.com/6Kmfi6HP/network-optimizer-skill/releases/tag/v0.2.0) · [Launch discussion](https://github.com/6Kmfi6HP/network-optimizer-skill/discussions/1) · [Promotion kit](PROMOTION.md)
+
 The skill turns a network-tuning request into a repeatable workflow:
 
 - Run a before baseline first.
