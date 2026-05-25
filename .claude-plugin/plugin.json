@@ -1,0 +1,8 @@
+{
+  "name": "mac-network-optimizer",
+  "description": "Diagnose and safely optimize macOS network speed, DNS latency, Wi-Fi stability, and VPN/proxy routing issues.",
+  "version": "0.1.0",
+  "author": {
+    "name": "6Kmfi6HP"
+  }
+}

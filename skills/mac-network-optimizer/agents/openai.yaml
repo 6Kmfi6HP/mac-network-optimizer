@@ -1,0 +1,7 @@
+interface:
+  display_name: "Mac Network Optimizer"
+  short_description: "Safe macOS network diagnostics and low-risk tuning"
+  brand_color: "#147A7E"
+  default_prompt: "Use Mac Network Optimizer to diagnose this Mac's network and make only safe, reversible improvements."
+policy:
+  allow_implicit_invocation: true

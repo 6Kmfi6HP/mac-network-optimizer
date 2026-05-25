@@ -1,0 +1,36 @@
+{
+  "name": "mac-network-optimizer",
+  "version": "0.1.0",
+  "description": "Diagnose and safely optimize macOS network speed, DNS latency, Wi-Fi stability, and VPN/proxy routing issues.",
+  "author": {
+    "name": "6Kmfi6HP",
+    "url": "https://github.com/6Kmfi6HP"
+  },
+  "repository": "https://github.com/6Kmfi6HP/mac-network-optimizer",
+  "license": "MIT",
+  "keywords": [
+    "macos",
+    "network",
+    "wifi",
+    "dns",
+    "vpn",
+    "diagnostics"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Mac Network Optimizer",
+    "shortDescription": "Safe before/after macOS network diagnosis and low-risk tuning.",
+    "longDescription": "A reusable workflow for macOS network troubleshooting that runs a baseline, separates real network problems from local proxy/VPN/TUN effects, applies only reversible low-risk changes after approval, and compares before/after results.",
+    "developerName": "6Kmfi6HP",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Shell"
+    ],
+    "websiteURL": "https://github.com/6Kmfi6HP/mac-network-optimizer",
+    "defaultPrompt": [
+      "Use Mac Network Optimizer to diagnose and safely improve this Mac's network speed and stability.",
+      "Run a before/after macOS network audit and summarize DNS, Wi-Fi, proxy/VPN, packet loss, and latency issues."
+    ]
+  }
+}

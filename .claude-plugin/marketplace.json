@@ -1,0 +1,13 @@
+{
+  "name": "mac-network-optimizer",
+  "plugins": [
+    {
+      "name": "mac-network-optimizer",
+      "description": "Safe before/after macOS network diagnosis and low-risk tuning.",
+      "source": {
+        "source": "github",
+        "repo": "6Kmfi6HP/mac-network-optimizer"
+      }
+    }
+  ]
+}

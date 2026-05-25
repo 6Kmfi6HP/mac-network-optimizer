@@ -1,0 +1,21 @@
+{
+  "name": "mac-network-optimizer",
+  "interface": {
+    "displayName": "Mac Network Optimizer"
+  },
+  "plugins": [
+    {
+      "name": "mac-network-optimizer",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/6Kmfi6HP/mac-network-optimizer.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+.DS_Store
+network-audit-*/
+*.bak-*
+__pycache__/
