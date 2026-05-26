@@ -1,5 +1,33 @@
-.DS_Store
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Audit output
 network-audit-*/
+/var/tmp/network-audit-*
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
+._*
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Environment
+.env
+.env.local
+
+# Logs and local backups
+*.log
 *.disabled-*
 *.bak-*
-__pycache__/

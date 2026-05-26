@@ -1,7 +1,7 @@
 {
   "name": "network-optimizer-skill",
-  "version": "0.2.0",
-  "description": "Diagnose and safely optimize network speed and stability across macOS, Linux, and Windows, including Linux BBR/FQ tuning.",
+  "version": "0.3.0",
+  "description": "Diagnose and safely optimize network speed and stability across macOS, Linux, and Windows, including IPv6, PMTUD, bufferbloat checks, and Linux BBR/FQ tuning.",
   "author": {
     "name": "6Kmfi6HP",
     "url": "https://github.com/6Kmfi6HP"
@@ -23,7 +23,7 @@
   "interface": {
     "displayName": "Network Optimizer Skill",
     "shortDescription": "Safe cross-platform network diagnostics and reversible tuning.",
-    "longDescription": "A reusable workflow for network troubleshooting that runs before/after baselines, separates real network problems from proxy/VPN/TUN effects, supports macOS/Linux/Windows diagnostics, and applies Linux BBR/FQ tuning only after compatibility checks and approval.",
+    "longDescription": "A reusable workflow for network troubleshooting that runs before/after baselines, separates real network problems from proxy/VPN/TUN effects, supports macOS/Linux/Windows diagnostics including IPv6, PMTUD, DNS benchmarking, bufferbloat clues, and applies Linux BBR/FQ or extended TCP tuning only after compatibility checks and approval.",
     "developerName": "6Kmfi6HP",
     "category": "Productivity",
     "capabilities": [
@@ -33,7 +33,7 @@
     "websiteURL": "https://github.com/6Kmfi6HP/network-optimizer-skill",
     "defaultPrompt": [
       "Use Network Optimizer Skill to diagnose and safely improve this computer's network speed and stability.",
-      "Check whether Linux BBR/FQ is supported, propose a reversible optimization plan, then run before/after network audits."
+      "Check IPv4, IPv6, DNS, PMTUD, and whether Linux BBR/FQ is supported, propose a reversible optimization plan, then run before/after network audits."
     ]
   }
 }

@@ -1,7 +1,7 @@
 {
   "name": "network-optimizer-skill",
-  "description": "Diagnose and safely optimize network speed and stability across macOS, Linux, and Windows, including Linux BBR/FQ tuning.",
-  "version": "0.2.0",
+  "description": "Diagnose and safely optimize network speed and stability across macOS, Linux, and Windows, including IPv6, PMTUD, bufferbloat checks, and Linux BBR/FQ tuning.",
+  "version": "0.3.0",
   "author": {
     "name": "6Kmfi6HP"
   }

@@ -1,11 +1,11 @@
 ---
 name: network-optimizer-skill
-description: Diagnose and safely optimize network speed and stability across macOS, Linux, and Windows. Use when a user asks to improve Wi-Fi/Ethernet speed, DNS latency, packet loss, proxy/VPN/TUN routing, route priority, MTU, background bandwidth, or Linux BBR/FQ TCP tuning without destructive resets.
+description: Diagnose and safely optimize network speed and stability across macOS, Linux, and Windows. Use when a user asks to improve Wi-Fi/Ethernet speed, DNS latency, IPv6 reachability, packet loss, proxy/VPN/TUN routing, route priority, MTU/PMTUD, bufferbloat, background bandwidth, or Linux BBR/FQ TCP tuning without destructive resets.
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   author: "6Kmfi6HP"
-  compatibility: "macOS, Linux, and Windows diagnostics. Linux-only BBR/FQ tuning with explicit approval and root privileges."
+  compatibility: "macOS, Linux, and Windows diagnostics. Linux-only BBR/FQ and extended TCP tuning with explicit approval and root privileges."
 ---
 
 # Network Optimizer Skill
@@ -64,11 +64,40 @@ Always collect a before baseline before changing anything:
 - DNS query timing against current resolvers and public candidates.
 - Ping to the default router/gateway.
 - Ping to public DNS addresses such as `1.1.1.1` and `8.8.8.8`.
+- IPv6 address, default route, DNS resolution, and public IPv6 reachability when the platform supports it.
+- Path MTU discovery to the gateway and at least one public IPv4 target.
+- Bufferbloat clues: baseline gateway latency and latency-under-load guidance.
 - Default route, interface priority/metric, DNS configuration, proxy configuration, and VPN/tunnel state.
 - Wi-Fi/Ethernet quality: link speed, RSSI/noise/channel where available, duplex, MTU, error/drop counters.
 - Packet loss and latency.
 - High-traffic or route-controlling background processes.
-- Linux only: current/available TCP congestion controls, `net.core.default_qdisc`, qdisc state, kernel version, and `tcp_bbr` module state.
+- Linux only: current/available TCP congestion controls, `net.core.default_qdisc`, qdisc state, kernel version, `tcp_bbr` module state, per-socket TCP details with `ss -ti`, interface error/drop counters, and container/namespace context.
+
+## IPv6 Diagnostics
+
+Test IPv6 alongside IPv4 unless the platform clearly has no IPv6 stack:
+
+- Check IPv6 addresses and the IPv6 default route.
+- Ping IPv6 anycast DNS targets: `2606:4700:4700::1111` and `2001:4860:4860::8888`.
+- Resolve an AAAA record for the selected test domain.
+- Watch for Happy Eyeballs symptoms: IPv4 works, but broken or slow IPv6 causes connection setup delays.
+
+## MTU and Path MTU Discovery
+
+MTU mismatches are a common hidden cause of connection stalls, poor VPN performance, and partial site failures:
+
+- Test PMTUD to the default gateway and a public target.
+- Treat common encapsulation MTUs as clues, not universal fixes: WireGuard often uses 1420, OpenVPN commonly lands around 1400-1450, IPsec often around 1400-1438, and VXLAN/Docker overlay is often 1450.
+- On Linux, `net.ipv4.tcp_mtu_probing=1` can help TCP recover from PMTUD black holes, but it is still a network-changing sysctl and needs approval before apply.
+
+## Bufferbloat Detection
+
+Bufferbloat causes high latency under load even when headline bandwidth is high:
+
+- Measure a quiet baseline to the gateway.
+- Compare it with latency while upload/download load is active.
+- Treat >30ms extra latency as visible bufferbloat and >100ms as severe.
+- Prefer router-side AQM such as fq_codel or CAKE when the router controls the bottleneck. Do not replace a deliberate router AQM policy with host `fq`.
 
 ## Evidence Interpretation
 
@@ -90,6 +119,9 @@ BBR modes:
 
 - `bbr`: set `net.ipv4.tcp_congestion_control=bbr`.
 - `bbr-fq`: set `net.ipv4.tcp_congestion_control=bbr` and `net.core.default_qdisc=fq`.
+- `extended`: apply `bbr-fq` plus server-oriented TCP buffer, PMTU probing, backlog, and Fast Open sysctls. This is an advanced mode and needs separate approval from basic BBR/FQ.
+
+Do not claim that a kernel version alone proves BBRv3. The helper reports a BBR implementation hint, but BBRv3-specific claims require vendor kernel evidence or explicit BBRv3 source/release evidence.
 
 Only propose `bbr` or `bbr-fq` when all are true:
 
@@ -107,9 +139,11 @@ Safe apply path:
 2. Show the user the planned mode:
    - `skills/network-optimizer-skill/scripts/linux-bbr-fq.sh plan bbr`
    - `skills/network-optimizer-skill/scripts/linux-bbr-fq.sh plan bbr-fq`
+   - `skills/network-optimizer-skill/scripts/linux-bbr-fq.sh plan extended`
 3. After approval, run the exact apply command with root:
    - `sudo skills/network-optimizer-skill/scripts/linux-bbr-fq.sh apply bbr`
    - `sudo skills/network-optimizer-skill/scripts/linux-bbr-fq.sh apply bbr-fq`
+   - `sudo skills/network-optimizer-skill/scripts/linux-bbr-fq.sh apply extended`
 4. Keep the backup path printed by the script.
 5. Re-test.
 6. If worse, restore with:
@@ -127,6 +161,7 @@ Only apply these after explaining the change and getting approval:
 - Flush DNS/mDNS cache after DNS changes or cache suspicion.
 - Ask the user to pause or quit bandwidth-heavy apps; do not kill important apps without explicit approval.
 - Linux only: apply BBR or BBR/FQ through the managed sysctl file and backup workflow.
+- Linux only: apply `extended` mode only when the user has approved the full sysctl list, not merely "turn on BBR."
 
 Never claim the network is fixed until the after audit has been run and compared with before.
 

@@ -1,7 +1,7 @@
 interface:
   display_name: "Network Optimizer Skill"
-  short_description: "Safe cross-platform network diagnostics and Linux BBR/FQ tuning"
+  short_description: "Safe cross-platform network diagnostics, IPv6/PMTUD checks, and Linux BBR/FQ tuning"
   brand_color: "#147A7E"
-  default_prompt: "Use Network Optimizer Skill to diagnose this computer's network and make only safe, reversible improvements."
+  default_prompt: "Use Network Optimizer Skill to diagnose IPv4, IPv6, DNS, MTU, and this computer's network path, then make only safe, reversible improvements."
 policy:
   allow_implicit_invocation: true

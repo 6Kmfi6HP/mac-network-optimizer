@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0
+
+- Added IPv6, PMTUD, DNS benchmark, bufferbloat, `mtr`, per-socket TCP, and interface error diagnostics to audit helpers.
+- Added `extended` Linux TCP tuning plan/apply mode with container warnings, backup coverage, unavailable-sysctl skips, and post-apply verification.
+- Refactored the comparison tool with argparse, colored text, JSON, and HTML output plus expanded metric categories.
+- Expanded cross-platform and Linux BBR/FQ references with safer BBRv3 wording and modern diagnostic procedures.
+- Added install/uninstall support and broader local ignore rules.
+
 ## 0.2.0
 
 - Renamed project and skill to `network-optimizer-skill`.

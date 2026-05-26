@@ -3,7 +3,7 @@
   "plugins": [
     {
       "name": "network-optimizer-skill",
-      "description": "Safe cross-platform network diagnostics and reversible tuning.",
+      "description": "Safe cross-platform network diagnostics, IPv6/PMTUD checks, and reversible tuning.",
       "source": {
         "source": "github",
         "repo": "6Kmfi6HP/network-optimizer-skill"
